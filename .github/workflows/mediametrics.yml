@@ -31,7 +31,7 @@ jobs:
           base:
           base_skip: yes
           base_indepth: no
-          config_padding: +5%, +20
+          config_padding: 0, +17%
 
           # anilist plugin
           plugin_anilist: yes
