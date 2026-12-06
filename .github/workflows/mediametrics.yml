@@ -28,7 +28,7 @@ jobs:
           optimize: svg
 
           # skip header, already present in other
-          base:
+          base_skip: yes
           base_indepth: no
 
           # anilist plugin

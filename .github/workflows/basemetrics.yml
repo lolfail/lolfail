@@ -36,11 +36,8 @@ jobs:
           plugin_topics_mode: icons
           plugin_topics_sort: stars
 
-          # anilist plugin
-          plugin_anilist: yes
-          plugin_anilist_sections: favorites,characters
-          plugin_anilist_medias: anime,manga
-          plugin_anilist_limit: 5
+          # no anilist plugin, rendered in separate svg
+          plugin_anilist: no
 
           # language analysis
           plugin_languages: yes
