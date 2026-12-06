@@ -23,16 +23,27 @@ jobs:
           retries_output_action: 5
           retries_delay_output_action: 120
           optimize: svg
+
+          # calendar plugin
           plugin_isocalendar: yes
           plugin_isocalendar_duration: full-year
+
+          # topics plugin
           plugin_topics: yes
           plugin_topics_mode: icons
           plugin_topics_sort: stars
-          plugin_achievements: yes
+
+          # github achievements plugin
+          plugin_achievements: no
           plugin_achievements_limit: 5
-          plugin_music: yes
+
+          # spotify
+          # no spotify, due to changes in API policy
+          plugin_music: no
           plugin_music_provider: spotify
           plugin_music_token: ${{ secrets.SPOTIFY_TOKENS }}
           plugin_music_mode: recent
-          plugin_repositories: yes
+
+          # featured repos
+          plugin_repositories: no
           plugin_repositories_pinned: 4
