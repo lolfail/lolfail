@@ -25,12 +25,13 @@ jobs:
           retries_delay: 300
           retries_output_action: 5
           retries_delay_output_action: 120
-          # optimize: svg
+          optimize: svg
 
           # skip header, already present in other
           base:
           base_skip: yes
           base_indepth: no
+          config_padding: 0, 20
 
           # anilist plugin
           plugin_anilist: yes
