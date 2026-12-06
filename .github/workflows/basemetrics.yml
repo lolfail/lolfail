@@ -1,10 +1,10 @@
-name: Metrics
+name: Base Metrics
 on:
   # Schedule daily updates
   schedule: [{cron: "0 0 * * *"}]
-  # (optional) Run workflow manually
+  # Run workflow manually
   workflow_dispatch:
-  # (optional) Run workflow when pushing on master/main
+  # Run workflow when pushing on master/main
   push: {branches: ["master", "main"]}
 jobs:
   github-metrics:
@@ -16,6 +16,9 @@ jobs:
     steps:
       - uses: lowlighter/metrics@latest
         with:
+          # define filename so we may have two metrics side by side
+          filename: base-metrics.svg
+
           token: ${{ secrets.METRICS_TOKEN }}
           config_timezone: Europe/Budapest
           retries: 3
@@ -45,17 +48,16 @@ jobs:
           plugin_languages_sections: most-used
           plugin_languages_indepth: false
 
-          # github achievements plugin
+          # no github achievements plugin, fails
           plugin_achievements: no
           plugin_achievements_limit: 5
 
-          # spotify
           # no spotify, due to changes in API policy
           plugin_music: no
           plugin_music_provider: spotify
           plugin_music_token: ${{ secrets.SPOTIFY_TOKENS }}
           plugin_music_mode: recent
 
-          # featured repos
+          # no featured repos, nothing pinned right now...
           plugin_repositories: no
           plugin_repositories_pinned: 4
