@@ -1,4 +1,4 @@
-name: Base Metrics
+name: Media Metrics
 on:
   # Schedule daily updates
   schedule: [{cron: "0 0 * * *"}]
@@ -14,6 +14,7 @@ jobs:
     permissions:
       contents: write
     steps:
+      # Get default / base metrics
       - uses: lowlighter/metrics@latest
         with:
           # define filename so we may have two metrics side by side
@@ -58,3 +59,29 @@ jobs:
           # no featured repos, nothing pinned right now...
           plugin_repositories: no
           plugin_repositories_pinned: 4
+
+      # Get media / weeaboo metrics
+      - uses: lowlighter/metrics@latest
+        with:
+          # define filename so we may have two metrics side by side
+          filename: media-metrics.svg
+
+          token: ${{ secrets.METRICS_TOKEN }}
+          config_timezone: Europe/Budapest
+          retries: 3
+          retries_delay: 300
+          retries_output_action: 5
+          retries_delay_output_action: 120
+          optimize: svg
+
+          # skip header, already present in other
+          base:
+          base_skip: yes
+          base_indepth: no
+          config_padding: 0, +17%
+
+          # anilist plugin
+          plugin_anilist: yes
+          plugin_anilist_sections: favorites,characters
+          plugin_anilist_medias: anime,manga
+          plugin_anilist_limit: 5
