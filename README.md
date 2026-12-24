@@ -1,3 +1,6 @@
+> _Think not that dreams appear to the dreamer only at night: the dream of this world of pain appears to us even by day._ <br/>
+> **_Japanese Tanka poem_**
+
 [<img align="left" width="390" alt="🦑" src="/base-metrics.svg">](#)
 [<img align="right" width="390" alt="🦑" src="/media-metrics.svg">](#)
 
